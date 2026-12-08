@@ -1,0 +1,352 @@
+COMPUTER GRAPHICS LAB - COMPLETE CODE COLLECTION
+================================================
+
+LAB 5: DRAWING OBJECTS
+----------------------
+
+1. IMPLEMENTATION 1: DRAWING SMILE EMOJI
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    circle(300, 200, 100);
+
+    fillellipse(265, 170, 10, 15);
+    fillellipse(335, 170, 10, 15);
+
+    arc(300, 205, 200, 340, 55);
+
+    getch();
+    closegraph();
+    return 0;
+}
+
+
+2. IMPLEMENTATION 2: DRAWING A BOAT
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    line(150, 250, 450, 250);
+    line(150, 250, 200, 320);
+    line(200, 320, 400, 320);
+    line(400, 320, 450, 250);
+
+    line(300, 100, 300, 250);
+
+    line(300, 110, 220, 230);
+    line(220, 230, 300, 230);
+
+    line(100, 350, 500, 350);
+    line(130, 370, 470, 370);
+
+    getch();
+    closegraph();
+    return 0;
+}
+
+
+3. IMPLEMENTATION 3: DRAWING A TABLE LAMP
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    line(220, 180, 380, 180);
+    line(220, 180, 260, 100);
+    line(260, 100, 340, 100);
+    line(340, 100, 380, 180);
+
+    line(300, 180, 300, 300);
+    line(280, 300, 320, 300);
+
+    line(280, 300, 250, 330);
+    line(320, 300, 350, 330);
+    line(250, 330, 350, 330);
+
+    getch();
+    closegraph();
+    return 0;
+}
+
+
+4. IMPLEMENTATION 4: DRAWING A KITE
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    line(300, 80, 380, 180);
+    line(380, 180, 300, 280);
+    line(300, 280, 220, 180);
+    line(220, 180, 300, 80);
+
+    line(300, 80, 300, 280);
+    line(220, 180, 380, 180);
+
+    arc(265, 305, 300, 390, 45);
+    arc(335, 305, 150, 240, 45);
+
+    getch();
+    closegraph();
+    return 0;
+}
+
+
+5. IMPLEMENTATION 5: DRAWING A BUS
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    rectangle(100, 150, 480, 300);
+
+    rectangle(120, 170, 175, 220);
+    rectangle(185, 170, 240, 220);
+    rectangle(250, 170, 305, 220);
+    rectangle(315, 170, 370, 220);
+    rectangle(380, 170, 455, 220);
+
+    line(100, 250, 480, 250);
+
+    circle(180, 310, 25);
+    circle(400, 310, 25);
+
+    getch();
+    closegraph();
+    return 0;
+}
+
+
+LAB 6: 2D TRANSFORMATIONS AND OBJECT COLORING
+---------------------------------------------
+
+1. IMPLEMENTATION: 2D TRANSLATION AND OBJECT COLORING
+
+#include <graphics.h>
+#include <conio.h>
+
+int main()
+{
+    int gd = DETECT, gm;
+
+    int x1 = 120, y1 = 100;
+    int x2 = 220, y2 = 100;
+    int x3 = 170, y3 = 190;
+
+    int tx = 180, ty = 90;
+    int sx, sy;
+
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    setcolor(LIGHTBLUE);
+    line(x1, y1, x2, y2);
+    line(x2, y2, x3, y3);
+    line(x3, y3, x1, y1);
+
+    setcolor(GREEN);
+    line(x1 + tx, y1 + ty, x2 + tx, y2 + ty);
+    line(x2 + tx, y2 + ty, x3 + tx, y3 + ty);
+    line(x3 + tx, y3 + ty, x1 + tx, y1 + ty);
+
+    sx = (x1 + x2 + x3) / 3 + tx;
+    sy = (y1 + y2 + y3) / 3 + ty;
+
+    setfillstyle(SOLID_FILL, LIGHTGREEN);
+    floodfill(sx, sy, GREEN);
+
+    getch();
+    closegraph();
+
+    return 0;
+}
+
+
+2. IMPLEMENTATION: 2D ROTATION AND OBJECT COLORING
+
+#include <graphics.h>
+#include <conio.h>
+#include <math.h>
+
+int cx, cy;
+
+void drawTriangle(int x1, int y1, int x2, int y2, int x3, int y3)
+{
+    line(cx + x1, cy - y1, cx + x2, cy - y2);
+    line(cx + x2, cy - y2, cx + x3, cy - y3);
+    line(cx + x3, cy - y3, cx + x1, cy - y1);
+}
+
+int main()
+{
+    int gd = DETECT, gm;
+
+    int x[3] = {50, 150, 100};
+    int y[3] = {50, 50, 150};
+
+    int nx[3], ny[3];
+    int i, sx, sy;
+
+    float angle = 90, rad;
+
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    cx = getmaxx() / 2;
+    cy = getmaxy() / 2;
+
+    setcolor(WHITE);
+    line(0, cy, getmaxx(), cy);
+    line(cx, 0, cx, getmaxy());
+
+    setcolor(LIGHTBLUE);
+    drawTriangle(x[0], y[0], x[1], y[1], x[2], y[2]);
+
+    rad = angle * 3.14159 / 180;
+
+    for(i = 0; i < 3; i++)
+    {
+        nx[i] = x[i] * cos(rad) - y[i] * sin(rad);
+        ny[i] = x[i] * sin(rad) + y[i] * cos(rad);
+    }
+
+    setcolor(RED);
+    drawTriangle(nx[0], ny[0], nx[1], ny[1], nx[2], ny[2]);
+
+    sx = (nx[0] + nx[1] + nx[2]) / 3;
+    sy = (ny[0] + ny[1] + ny[2]) / 3;
+
+    setfillstyle(SOLID_FILL, YELLOW);
+    floodfill(cx + sx, cy - sy, RED);
+
+    getch();
+    closegraph();
+
+    return 0;
+}
+
+
+3. IMPLEMENTATION: 2D REFLECTION ABOUT X-AXIS AND OBJECT COLORING
+
+#include <graphics.h>
+#include <conio.h>
+
+int cx, cy;
+
+void drawTriangle(int x1, int y1, int x2, int y2, int x3, int y3)
+{
+    line(cx + x1, cy - y1, cx + x2, cy - y2);
+    line(cx + x2, cy - y2, cx + x3, cy - y3);
+    line(cx + x3, cy - y3, cx + x1, cy - y1);
+}
+
+int main()
+{
+    int gd = DETECT, gm;
+
+    int x[3] = {60, 160, 110};
+    int y[3] = {60, 60, 140};
+
+    int sx, sy;
+
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    cx = getmaxx() / 2;
+    cy = getmaxy() / 2;
+
+    setcolor(WHITE);
+    line(0, cy, getmaxx(), cy);
+    line(cx, 0, cx, getmaxy());
+
+    setcolor(LIGHTBLUE);
+    drawTriangle(x[0], y[0], x[1], y[1], x[2], y[2]);
+
+    setcolor(MAGENTA);
+    drawTriangle(x[0], -y[0], x[1], -y[1], x[2], -y[2]);
+
+    sx = (x[0] + x[1] + x[2]) / 3;
+    sy = -(y[0] + y[1] + y[2]) / 3;
+
+    setfillstyle(SOLID_FILL, LIGHTMAGENTA);
+    floodfill(cx + sx, cy - sy, MAGENTA);
+
+    getch();
+    closegraph();
+
+    return 0;
+}
+
+
+4. IMPLEMENTATION: 2D REFLECTION ABOUT Y-AXIS AND OBJECT COLORING
+
+#include <graphics.h>
+#include <conio.h>
+
+int cx, cy;
+
+void drawTriangle(int x1, int y1, int x2, int y2, int x3, int y3)
+{
+    line(cx + x1, cy - y1, cx + x2, cy - y2);
+    line(cx + x2, cy - y2, cx + x3, cy - y3);
+    line(cx + x3, cy - y3, cx + x1, cy - y1);
+}
+
+int main()
+{
+    int gd = DETECT, gm;
+
+    int x[3] = {70, 170, 120};
+    int y[3] = {50, 50, 140};
+
+    int sx, sy;
+
+    initgraph(&gd, &gm, "C:\\TurboC3\\BGI");
+
+    cx = getmaxx() / 2;
+    cy = getmaxy() / 2;
+
+    setcolor(WHITE);
+    line(0, cy, getmaxx(), cy);
+    line(cx, 0, cx, getmaxy());
+
+    setcolor(CYAN);
+    drawTriangle(x[0], y[0], x[1], y[1], x[2], y[2]);
+
+    setcolor(RED);
+    drawTriangle(-x[0], y[0], -x[1], y[1], -x[2], y[2]);
+
+    sx = -(x[0] + x[1] + x[2]) / 3;
+    sy = (y[0] + y[1] + y[2]) / 3;
+
+    setfillstyle(SOLID_FILL, LIGHTRED);
+    floodfill(cx + sx, cy - sy, RED);
+
+    getch();
+    closegraph();
+
+    return 0;
+}
+
+
+END OF LAB CODE COLLECTION
